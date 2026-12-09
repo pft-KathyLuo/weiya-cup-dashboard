@@ -67,8 +67,12 @@ table.rules { width: 100%; min-width: 620px; border-collapse: collapse; text-ali
   .prizes img { width: calc(100% + 12px); margin: 0 -6px 8px; height: 72px; padding: 6px; }
   .prizes img.photo { padding: 0; }
 }
-/* 32 強禮券：獎品卡片下面的一條橫幅 */
-.top32 { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; background: #fff; border: 1px dashed var(--line); border-radius: 13px; padding: 12px 16px; line-height: 1.35; }
-.top32 .gift { font-size: 24px; line-height: 1; }
-.top32 b { color: var(--green); }
-.top32 small { display: block; font-size: 12px; color: var(--muted); }
+/* 加碼獎項（32 強禮券、完賽抽獎）：獎品卡片下面的橫幅 */
+.bonus { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; background: #fff; border: 1px dashed var(--line); border-radius: 13px; padding: 12px 16px; line-height: 1.35; }
+.bonus .gift { font-size: 24px; line-height: 1; }
+.bonus b { color: var(--green); }
+.bonus small { display: block; font-size: 12px; color: var(--muted); }
+/* 加碼獎項的產品圖：跟上面獎品卡同樣的淺色底；白底照片用 multiply 融進底色 */
+.bonus .thumb { flex: none; width: 64px; height: 64px; border-radius: 10px; background: #f6f8f4; padding: 5px; display: block; }
+.bonus .thumb { box-sizing: border-box; overflow: hidden; }
+.bonus .thumb img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }

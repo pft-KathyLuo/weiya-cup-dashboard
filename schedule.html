@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>尾牙競賽｜賽程表</title>
   <link rel="icon" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/common.css?v=20261209a">
+  <link rel="stylesheet" href="assets/common.css?v=20261209f">
   <style>
     main { max-width: 860px; margin: auto; padding: 42px 26px 60px; }
     h1 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -1px; margin: 0 0 26px; }
@@ -22,6 +22,9 @@
     .date { background: #f3f7f4; border: 1px solid var(--line); border-radius: 9px; padding: 6px 10px; text-align: center; line-height: 1.25; min-width: 86px; }
     .date b { display: block; font-size: 15px; font-variant-numeric: tabular-nums; }
     .date small { font-size: 11px; color: var(--muted); }
+    .when { display: table; margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--green); background: #e7f3ee; padding: 2px 9px; border-radius: 99px; }
+    .lunch { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: -12px 0 24px; line-height: 1.5; }
+    .lunch b { color: var(--green); }
     .badge { display: table; margin-top: 8px; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 99px; }
 
     .stage.done { opacity: .55; }
@@ -87,9 +90,10 @@
     </nav>
   </div>
 </header>
-  <script src="assets/menu.js?v=20261209a"></script>
+  <script src="assets/menu.js?v=20261209f"></script>
   <main>
     <h1>賽程表<span class="en">Schedule</span></h1>
+    <p class="lunch">🕛 海選到 4 強都在<b>午休時間</b>比賽，地點 20 樓；決賽在尾牙當天。<span class="en">Qualifiers to Final 4 are played during the lunch break on 20F. The final is at the year-end party.</span></p>
     <ol id="timeline" class="timeline"></ol>
 
     <section class="calwrap">
@@ -98,7 +102,7 @@
       <div id="legend" class="legend"></div>
     </section>
   </main>
-  <script src="assets/schedule-data.js?v=20261209a"></script>
+  <script src="assets/schedule-data.js?v=20261209f"></script>
   <script>
   (function () {
     var WEEK_ZH = '日一二三四五六', WEEK_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -123,6 +127,7 @@
       sw.style.setProperty('--c', s.color);
       name.append(sw, document.createTextNode(s.zh));
       title.append(name, el('small', null, s.en));
+      if (s.when) title.append(el('span', 'when', s.when));
       if (s.note) { var n = el('div', 'note'); n.append(document.createTextNode(s.note)); n.append(el('span', 'en', s.noteEn)); title.append(n); }
 
       var label = { done: '已結束 Done', now: '進行中 Now', next: '下一階段 Up next', upcoming: '' }[state];
