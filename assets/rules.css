@@ -18,9 +18,6 @@ table.rules { width: 100%; min-width: 620px; border-collapse: collapse; text-ali
 .rules thead th:not(:first-child) { color: var(--green); }
 .rules tbody th { width: 130px; background: #fafbf8; font-size: 14px; }
 .rules small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
-.on, .off { display: inline-block; font-weight: 800; font-size: 13px; padding: 2px 10px; border-radius: 99px; }
-.on { background: #e1f2ea; color: var(--green); }
-.off { background: #f1eeee; color: #8a5a5a; }
 
 .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 20px 22px; }
@@ -70,3 +67,8 @@ table.rules { width: 100%; min-width: 620px; border-collapse: collapse; text-ali
   .prizes img { width: calc(100% + 12px); margin: 0 -6px 8px; height: 72px; padding: 6px; }
   .prizes img.photo { padding: 0; }
 }
+/* 32 強禮券：獎品卡片下面的一條橫幅 */
+.top32 { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; background: #fff; border: 1px dashed var(--line); border-radius: 13px; padding: 12px 16px; line-height: 1.35; }
+.top32 .gift { font-size: 24px; line-height: 1; }
+.top32 b { color: var(--green); }
+.top32 small { display: block; font-size: 12px; color: var(--muted); }
