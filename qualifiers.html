@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>尾牙競賽｜海選成績</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/common.css?v=20261210b">
+  <link rel="stylesheet" href="assets/qualifiers.css?v=20261210b">
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="logo"><i></i><i></i><i></i><i></i></div><span>尾牙遊戲競賽<small>Year-End Game Cup</small></span></div>
+    <div class="menuwrap">
+      <button id="menuBtn" class="menubtn" aria-expanded="false" aria-controls="menuList">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>選單 Menu
+      </button>
+      <nav id="menuList" class="menu" hidden>
+        <a href="./"><b>已報名名單</b><small>Registration</small></a>
+        <a href="rules.html"><b>規則與獎品</b><small>Rules &amp; Prizes</small></a>
+        <a href="schedule.html"><b>賽程表</b><small>Schedule</small></a>
+        <span class="disabled" aria-disabled="true"><b>海選成績</b><small>尚未開放 Coming soon</small></span>
+        <a href="play.html"><b>三分鐘試玩</b><small>3-Min Practice</small></a>
+        <a href="qa.html"><b>問答</b><small>Q&amp;A</small></a>
+      </nav>
+    </div>
+  </header>
+  <script src="assets/menu.js?v=20261210b"></script>
+
+  <main>
+    <p class="draft">🛠 初版，給工作人員檢查用，尚未公開。<span class="en">Draft for staff review. Not public yet.</span></p>
+    <h1>海選成績<span class="en">Qualifier Scores</span></h1>
+    <p class="lead">兩人成績相加就是隊伍總分，前 <b id="advanceText">64</b> 隊晉級。<span class="en">Team score = both players' scores added. Top teams advance.</span></p>
+
+    <div id="message" class="message" role="status"></div>
+
+    <section class="metrics">
+      <div class="metric"><span>參賽隊伍 Teams</span><strong id="teamCount">—</strong><small>隊 teams</small></div>
+      <div class="metric"><span>已完成 Played</span><strong id="doneCount">—</strong><small id="doneOf">隊 teams</small></div>
+      <div class="metric"><span>晉級門檻 Cutoff</span><strong id="cutoff">—</strong><small id="cutoffNote">第 64 名的分數 Score of #64</small></div>
+    </section>
+
+    <section class="panel">
+      <div class="panelhead">
+        <div class="tabs" role="tablist">
+          <button id="tabRank" role="tab" aria-selected="true">排名 <small>Ranking</small></button>
+          <button id="tabSlots" role="tab" aria-selected="false">時段表 <small>Time slots</small></button>
+        </div>
+        <input id="search" class="search" placeholder="搜尋姓名或隊伍編號 Search" aria-label="搜尋姓名或隊伍編號 Search name or team number">
+      </div>
+
+      <div id="viewRank">
+        <div style="overflow:auto">
+          <table class="rank">
+            <thead><tr><th>名次 Rank</th><th>隊伍 Team</th><th class="num">隊員成績 Players</th><th class="num">合計 Total</th></tr></thead>
+            <tbody id="rankRows"><tr><td colspan="4" class="empty">正在讀取… Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="viewSlots" hidden>
+        <div id="days" class="days"></div>
+        <div id="slots" class="slots"></div>
+      </div>
+
+      <div class="foot">
+        <span id="sync">等待連線 Connecting…</span>
+        <button id="refresh" class="refresh">立即更新 Refresh</button>
+      </div>
+    </section>
+  </main>
+  <script src="assets/config.js?v=20261210b"></script>
+  <script src="assets/qualifiers.js?v=20261210b"></script>
+</body>
+</html>
